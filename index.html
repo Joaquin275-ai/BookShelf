@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookShelf - Inventario de Librería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__brand">
+        <div class="header__icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="header__title">BookShelf</h1>
+          <p class="header__subtitle">Inventario de Libreria el Duende Don Carlos</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">427</div>
+          <div class="stat__label">Titulos</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">$156,840</div>
+          <div class="stat__label">Valor Total MXN</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">3</div>
+          <div class="stat__label">Stock Bajo</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ALERTA DE STOCK BAJO -->
+    <div class="alert">
+      <svg class="alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <div class="alert__content">
+        <div class="alert__title">Atencion: 3 titulos en stock critico</div>
+        <div class="alert__text">Cien Anos de Soledad, El Principito y Pedro Paramo tienen menos de 3 unidades.</div>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters">
+      <div class="filters__row">
+        <span class="filters__label">Buscar:</span>
+        <div class="search">
+          <input type="text" class="search__input" placeholder="Buscar por nombre..." id="searchInput">
+          <button class="search__btn" id="searchBtn">🔍 Buscar</button>
+        </div>
+      </div>
+      <div class="filters__row">
+        <span class="filters__label">Genero:</span>
+        <div class="genre-buttons">
+          <button class="genre-btn genre-btn--active">Todos</button>
+          <button class="genre-btn">Ficcion</button>
+          <button class="genre-btn">Historia</button>
+          <button class="genre-btn">Poesia</button>
+          <button class="genre-btn">Infantil</button>
+          <button class="genre-btn">Ensayo</button>
+        </div>
+      </div>
+      <div class="filters__row">
+        <span class="filters__label">Mostrar:</span>
+        <div class="checkbox-group">
+          <label class="checkbox">
+            <input type="checkbox" class="checkbox__input" checked>
+            <span>Disponibles</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="checkbox__input">
+            <span>Solo stock bajo</span>
+          </label>
+          <label class="checkbox">
+            <input type="checkbox" class="checkbox__input">
+            <span>Agotados</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID DE LIBROS -->
+    <div class="books-grid">
+      <!-- Libro 1 - Stock bajo -->
+      <article class="book-card book-card--low-stock" data-stock="2">
+        <div class="book-card__cover cover-green">
+          <span class="book-card__cover-text">Cien Años<br>de Soledad</span>
+          <span class="book-card__badge">Stock Bajo</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">Cien Años de Soledad</h3>
+          <p class="book-card__author">Gabriel Garcia Marquez</p>
+          <p class="book-card__author">Stock: 2 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$289 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--low"></span>
+              <span class="book-card__stock-text--low">2 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 2 - Stock bajo -->
+      <article class="book-card book-card--low-stock" data-stock="1">
+        <div class="book-card__cover cover-orange">
+          <span class="book-card__cover-text">El<br>Principito</span>
+          <span class="book-card__badge">Stock Bajo</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Infantil</span>
+          <h3 class="book-card__title">El Principito</h3>
+          <p class="book-card__author">Antoine de Saint-Exupery</p>
+          <p class="book-card__author">Stock: 1 ud.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$159 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--low"></span>
+              <span class="book-card__stock-text--low">1 ud.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 3 - Stock bajo -->
+      <article class="book-card book-card--low-stock" data-stock="2">
+        <div class="book-card__cover cover-slate">
+          <span class="book-card__cover-text">Pedro<br>Paramo</span>
+          <span class="book-card__badge">Stock Bajo</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">Pedro Paramo</h3>
+          <p class="book-card__author">Juan Rulfo</p>
+          <p class="book-card__author">Stock: 2 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$219 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--low"></span>
+              <span class="book-card__stock-text--low">2 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 4 -->
+      <article class="book-card" data-stock="15">
+        <div class="book-card__cover cover-blue">
+          <span class="book-card__cover-text">La Casa<br>de los Espiritus</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">La Casa de los Espiritus</h3>
+          <p class="book-card__author">Isabel Allende</p>
+          <p class="book-card__author">Stock: 15 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$329 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>15 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 5 -->
+      <article class="book-card" data-stock="8">
+        <div class="book-card__cover cover-red">
+          <span class="book-card__cover-text">Rayuela</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">Rayuela</h3>
+          <p class="book-card__author">Julio Cortazar</p>
+          <p class="book-card__author">Stock: 8 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$299 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>8 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 6 -->
+      <article class="book-card" data-stock="22">
+        <div class="book-card__cover cover-purple">
+          <span class="book-card__cover-text">Veinte Poemas<br>de Amor</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Poesia</span>
+          <h3 class="book-card__title">Veinte Poemas de Amor</h3>
+          <p class="book-card__author">Pablo Neruda</p>
+          <p class="book-card__author">Stock: 22 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$189 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>22 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 7 -->
+      <article class="book-card" data-stock="11">
+        <div class="book-card__cover cover-teal">
+          <span class="book-card__cover-text">El Laberinto<br>de la Soledad</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ensayo</span>
+          <h3 class="book-card__title">El Laberinto de la Soledad</h3>
+          <p class="book-card__author">Octavio Paz</p>
+          <p class="book-card__author">Stock: 11 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$249 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>11 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 8 -->
+      <article class="book-card" data-stock="7">
+        <div class="book-card__cover cover-brown">
+          <span class="book-card__cover-text">Los de<br>Abajo</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Historia</span>
+          <h3 class="book-card__title">Los de Abajo</h3>
+          <p class="book-card__author">Mariano Azuela</p>
+          <p class="book-card__author">Stock: 7 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$179 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>7 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 9 -->
+      <article class="book-card" data-stock="19">
+        <div class="book-card__cover cover-green">
+          <span class="book-card__cover-text">Como Agua<br>para Chocolate</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">Como Agua para Chocolate</h3>
+          <p class="book-card__author">Laura Esquivel</p>
+          <p class="book-card__author">Stock: 19 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$239 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>19 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 10 -->
+      <article class="book-card" data-stock="14">
+        <div class="book-card__cover cover-blue">
+          <span class="book-card__cover-text">La Sombra<br>del Viento</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Ficcion</span>
+          <h3 class="book-card__title">La Sombra del Viento</h3>
+          <p class="book-card__author">Carlos Ruiz Zafon</p>
+          <p class="book-card__author">Stock: 14 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$359 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>14 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 11 -->
+      <article class="book-card" data-stock="9">
+        <div class="book-card__cover cover-orange">
+          <span class="book-card__cover-text">Donde Viven<br>los Monstruos</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Infantil</span>
+          <h3 class="book-card__title">Donde Viven los Monstruos</h3>
+          <p class="book-card__author">Maurice Sendak</p>
+          <p class="book-card__author">Stock: 9 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$279 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>9 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Libro 12 -->
+      <article class="book-card" data-stock="6">
+        <div class="book-card__cover cover-slate">
+          <span class="book-card__cover-text">Breve Historia<br>de Mexico</span>
+        </div>
+        <div class="book-card__content">
+          <span class="book-card__genre">Historia</span>
+          <h3 class="book-card__title">Breve Historia de Mexico</h3>
+          <p class="book-card__author">Jose Vasconcelos</p>
+          <p class="book-card__author">Stock: 6 uds.</p>
+          <div class="book-card__footer">
+            <span class="book-card__price">$319 MXN</span>
+            <div class="book-card__stock">
+              <span class="book-card__stock-dot book-card__stock-dot--ok"></span>
+              <span>6 uds.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="footer">
+      <p>BookShelf - Sistema de Inventario para Libreria El Duende Don Carlos</p>
+      <p>Ciudad de Mexico, Mexico</p>
+    </footer>
+    <script src="script.js"></script>
+  </div>
+</body>
+</html>
